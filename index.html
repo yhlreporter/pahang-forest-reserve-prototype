@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Fate of Our Forest: Pahang forest reserve changes, 2022–2026 (prototype)
+    </title>
+    <meta
+      name="description"
+      content="Explore gazetted additions to and removals from forest reserves in Pahang, Malaysia, 2022–2026."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- LANDING -->
+    <section id="landing" class="landing" aria-labelledby="landing-title">
+      <div class="landing__inner">
+        <p class="landing__kicker">Prototype</p>
+        <h1 id="landing-title" class="landing__title">Fate of Our Forest</h1>
+        <p class="landing__subtitle">
+          Pahang forest reserve changes, 2022–2026
+        </p>
+
+        <p class="landing__lead">
+          Welcome. This is a prototype to improve
+          <a
+            href="https://yhlreporter.github.io/fate-of-our-forests/"
+            target="_blank"
+            >Fate of Our Forest</a
+          >
+          with accurate and updated locations of forest reserve changes. Current
+          data covers gazetted addition and removal in Pahang for 2022–2026
+          only.
+        </p>
+        <p class="landing__text">
+          The complete product will cover the whole of Peninsular Malaysia from
+          2002 to 2026. Every change shown here is tied to an official gazette
+          published by the state governments, so each change is official and has
+          been completed.
+        </p>
+
+        <p>
+          <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLSfUANjG2xymX-3anQ7nJqJ7hCc8yzT3D2Od6ytdbaSUxI8ygA/viewform?usp=header"
+            target="_blank"
+            >I'd love your feedback.</a
+          >
+        </p>
+
+        <button
+          id="enter-btn"
+          class="btn btn--primary landing__btn"
+          type="button"
+        >
+          Explore and have fun!
+        </button>
+
+        <p class="landing__credits">
+          Sources: State government gazettes and JUPEM pelan warta or pelan akui
+          (gazette plans). Data bought and processed by Law Yao Hua. Website ©
+          <span class="js-year">2026</span> Law Yao Hua.
+        </p>
+      </div>
+    </section>
+
+    <!-- MAIN -->
+    <main id="main" class="main" aria-hidden="true">
+      <!-- MAP (left, 40%) -->
+      <section class="panel panel--map" aria-label="Map">
+        <div id="map" class="map"></div>
+      </section>
+
+      <!-- DATA (right, 60%) -->
+      <section class="panel panel--data" aria-label="Data">
+        <!-- SELECTION (top half) -->
+        <div class="selection">
+          <form id="selection-form" class="selection__form" autocomplete="off">
+            <div class="field">
+              <label for="region">Region</label>
+              <select id="region" name="region"></select>
+            </div>
+            <div class="field field--grow field--clearable">
+              <label for="reserve">Forest reserve</label>
+              <input
+                id="reserve"
+                name="reserve"
+                type="text"
+                list="reserve-list"
+                placeholder="All reserves (type to search)"
+              />
+              <datalist id="reserve-list"></datalist>
+              <button type="button" id="reserve-clear" class="field__clear" hidden>
+                × All reserves
+              </button>
+            </div>
+            <div class="field">
+              <label for="start-date">Start date</label>
+              <input id="start-date" name="start" type="date" />
+            </div>
+            <span class="date-range__to" aria-hidden="true">to</span>
+            <div class="field">
+              <span class="field__label" id="end-date-label">End date (last update)</span>
+              <output
+                id="end-date"
+                class="field__fixed"
+                aria-labelledby="end-date-label"
+                title="Data is complete up to this date. It moves forward each time the dataset is updated."
+              ></output>
+            </div>
+            <button id="show-btn" class="btn btn--primary" type="submit">
+              SHOW ME
+            </button>
+          </form>
+
+          <div class="result">
+            <p
+              id="result-summary"
+              class="result__summary"
+              aria-live="polite"
+            ></p>
+            <div class="result__table-wrap">
+              <table id="result-table" class="result__table">
+                <thead>
+                  <tr>
+                    <th scope="col">Date of change</th>
+                    <th scope="col" data-sort="reserve" aria-sort="none">
+                      <button type="button" class="sort">
+                        Forest reserve<span class="sort__icon" aria-hidden="true"></span>
+                      </button>
+                    </th>
+                    <th scope="col" class="num" data-sort="ha" aria-sort="none">
+                      <button type="button" class="sort">
+                        Change (ha)<span class="sort__icon" aria-hidden="true"></span>
+                      </button>
+                    </th>
+                    <th scope="col">Gazette number</th>
+                    <th scope="col">Plan</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHART (bottom half) -->
+        <div id="chart" class="chart">
+          <p class="chart__placeholder">
+            Charts are coming in the next version of this prototype.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script src="vendor/leaflet/leaflet.js"></script>
+    <script src="vendor/papaparse/papaparse.min.js"></script>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

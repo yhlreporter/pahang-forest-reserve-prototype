@@ -1,0 +1,163 @@
+﻿no,change_id,date_gazette,forest_reserve,change_effect,change_ha,plan,gazette_num,state,daerah,mukim,notes,date_effective,backdating_mon,GeorefMethod
+1,654,6/1/2022,Persit,Add,649.27,PW 5580,1,Pahang,Lipis,Batu Yon,,6/1/2022,0,JUPEMPahang
+2,655,27/1/2022,Ibam Tambahan,Remove,-150,PA 293329,148,Pahang,Rompin,Keratong,,27/1/2022,0,CassiniSoldner
+3,656,27/1/2022,Lesung Tambahan,Add,150,PW 5572,146,Pahang,Rompin,Endau,,27/1/2022,0,JUPEMPahang
+4,661,31/3/2022,Chuat Tambahan,Add,1.002,PW 5505,627,Pahang,Lipis,Kechau,,31/3/2022,0,JUPEMPahang
+5,662,31/3/2022,Ulu Jelai,Remove,-1.0074,PA 292603,630,Pahang,Lipis,Ulu Jelai,,31/3/2022,0,CassiniSoldner
+6,663,31/3/2022,Ulu Jelai,Remove,-1,PW 5564,629,Pahang,Lipis,Ulu Jelai,,31/3/2022,0,CassiniSoldner
+7,673,28/4/2022,Bertam,Add,18.89,PW 5589,870,Pahang,Cameron Highlands,Tanah Rata,,28/4/2022,0,JUPEMPahang
+8,673.01,28/4/2022,Bertam,Add,30.56,PW 5594,870,Pahang,Cameron Highlands,Tanah Rata,,28/4/2022,0,JUPEMPahang
+9,673.02,28/4/2022,Bertam,Add,26.79,PW 5590,870,Pahang,Cameron Highlands,Tanah Rata,,28/4/2022,0,JUPEMPahang
+10,673.03,28/4/2022,Bertam,Add,2.5,PW 5591,870,Pahang,Cameron Highlands,Tanah Rata,,28/4/2022,0,JUPEMPahang
+11,673.04,28/4/2022,Bertam,Add,19.8,PW 5592,870,Pahang,Cameron Highlands,Tanah Rata,,28/4/2022,0,JUPEMPahang
+12,673.05,28/4/2022,Bertam,Add,29.01,PW 5593,870,Pahang,Cameron Highlands,Tanah Rata,,28/4/2022,0,JUPEMPahang
+13,674,28/4/2022,Sungai Lemoi,Add,0.233,PW 5588,869,Pahang,Cameron Highlands,Ulu Tenom,,28/4/2022,0,JUPEMPahang
+14,675,28/4/2022,Sungai Telom,Add,26.496,PW 5585,871,Pahang,Cameron Highlands,Ulu Tenom,,28/4/2022,0,JUPEMPahang
+15,675.01,28/4/2022,Sungai Telom,Add,22.39,PW 5586,871,Pahang,Cameron Highlands,Ulu Tenom,Reserve renamed from Lesong Tambahan to Lesung (most recent spelling),28/4/2022,0,JUPEMPahang
+16,675.02,28/4/2022,Sungai Telom,Add,22.71,PW 5587,871,Pahang,Cameron Highlands,Ulu Tenom,,28/4/2022,0,JUPEMPahang
+17,675.03,28/4/2022,Sungai Telom,Add,20.002,PW 5595,871,Pahang,Cameron Highlands,Ulu Tenom,,28/4/2022,0,JUPEMPahang
+18,680,26/5/2022,Ulu Jelai,Remove,-512.06,PW 5579,2,Pahang,Lipis,Ulu Jelai,,26/5/2022,0,JUPEMPahang
+19,685,2/6/2022,Bukit Kajang,Remove,-404.7,PW 5565,1181,Pahang,Raub,Gali,,2/6/2022,0,JUPEMPahang
+20,686,2/6/2022,Ulu Jelai Tambahan,Remove,-4.018,PW 5523,1180,Pahang,Lipis,Ulu Jelai,,2/6/2022,0,JUPEMPahang
+21,686.01,2/6/2022,Ulu Jelai Tambahan,Remove,-5,PW 5524,1180,Pahang,Lipis,Ulu Jelai,,2/6/2022,0,JUPEMPahang
+22,687,2/6/2022,Ulu Jelai Tambahan,Add,8.305,PW 5435,1179,Pahang,Lipis,Ulu Jelai,,2/6/2022,0,JUPEMPahang
+23,689,23/6/2022,Benchah Tambahan,Add,80.95,PW 5596,1384,Pahang,Lipis,Tanjung Besar,,23/6/2022,0,JUPEMPahang
+24,690,23/6/2022,Ibam Tambahan,Add,25,PW 5584,1383,Pahang,Rompin,Keratong,,23/6/2022,0,JUPEMPahang
+25,691,23/6/2022,Tersang,Remove,-80.95,PA 294394,1385,Pahang,Lipis,Telang,,23/6/2022,0,CassiniSoldner
+26,693,30/6/2022,Sungai Terla,Add,5.198,PW 5597,1472,Pahang,Cameron Highlands,Ulu Tenom,,30/6/2022,0,JUPEMPahang
+27,693.01,30/6/2022,Sungai Terla,Add,4.835,PW 5598,1472,Pahang,Cameron Highlands,Ulu Tenom,,30/6/2022,0,JUPEMPahang
+28,693.02,30/6/2022,Sungai Terla,Add,1.065,PW 5600,1472,Pahang,Cameron Highlands,Ulu Tenom,,30/6/2022,0,JUPEMPahang
+29,694,30/6/2022,Sempadan Hijau Bukit Fraser,Add,105.43,PW 5623,1471,Pahang,Raub,Bukit Fraser,Forest reserve not stated in gazette but mentioned in pelan warta.,30/6/2022,0,JUPEMPahang
+30,695,30/6/2022,Sempadan Hijau Sungai Endau,Add,103.38,PW 5603,1474,Pahang,Rompin,Endau,Forest reserve not stated in gazette but mentioned in pelan warta.,30/6/2022,0,JUPEMPahang
+31,695.01,30/6/2022,Sempadan Hijau Sungai Endau,Add,201.42,PW 5605,1474,Pahang,Rompin,Endau,Forest reserve not stated in gazette but mentioned in pelan warta.,30/6/2022,0,JUPEMPahang
+32,695.02,30/6/2022,Sempadan Hijau Sungai Endau,Add,4.494,PW 5610,1474,Pahang,Rompin,Endau,Forest reserve not stated in gazette but mentioned in pelan warta.,30/6/2022,0,JUPEMPahang
+33,695.03,30/6/2022,Sempadan Hijau Sungai Endau,Add,25.58,PW 5614,1474,Pahang,Rompin,Endau,Forest reserve not stated in gazette but mentioned in pelan warta.,30/6/2022,0,JUPEMPahang
+34,695.04,30/6/2022,Sempadan Hijau Sungai Endau,Add,157.387,PW 5616,1474,Pahang,Rompin,Endau,Forest reserve not stated in gazette but mentioned in pelan warta.,30/6/2022,0,JUPEMPahang
+35,695.05,30/6/2022,Sempadan Hijau Sungai Endau,Add,8.19,PW 5617,1474,Pahang,Rompin,Endau,Forest reserve not stated in gazette but mentioned in pelan warta.,30/6/2022,0,JUPEMPahang
+36,695.06,30/6/2022,Sempadan Hijau Sungai Endau,Add,7.095,PW 5618,1474,Pahang,Rompin,Endau,Forest reserve not stated in gazette but mentioned in pelan warta.,30/6/2022,0,JUPEMPahang
+37,695.07,30/6/2022,Sempadan Hijau Sungai Endau,Add,5.196,PW 5619,1474,Pahang,Rompin,Endau,Forest reserve not stated in gazette but mentioned in pelan warta.,30/6/2022,0,JUPEMPahang
+38,695.08,30/6/2022,Sempadan Hijau Sungai Endau,Add,229.01,PW 5620,1474,Pahang,Rompin,Endau,Forest reserve not stated in gazette but mentioned in pelan warta.,30/6/2022,0,JUPEMPahang
+39,695.09,30/6/2022,Sempadan Hijau Sungai Endau,Add,141.38,PW 5621,1474,Pahang,Rompin,Endau,Forest reserve not stated in gazette but mentioned in pelan warta.,30/6/2022,0,JUPEMPahang
+40,695.1,30/6/2022,Sempadan Hijau Sungai Endau,Add,24.32,PW 5622,1474,Pahang,Rompin,Endau,Forest reserve not stated in gazette but mentioned in pelan warta.,30/6/2022,0,JUPEMPahang
+41,696,30/6/2022,Sempadan Hijau Bukit Godam,Add,78.68,PW 5611,1470,Pahang,Bera,Triang,Forest reserve not stated in gazette but mentioned in pelan warta.,30/6/2022,0,JUPEMPahang
+42,697,30/6/2022,Sempadan Hijau Ulu Tenom,Add,36.581,PW 5612,1473,Pahang,Cameron Highlands,Ulu Tenom,Forest reserve not stated in gazette but mentioned in pelan warta.,30/6/2022,0,JUPEMPahang
+43,697.01,30/6/2022,Sempadan Hijau Ringlet,Add,196.61,PW 5613,1473,Pahang,Cameron Highlands,Ulu Tenom,Forest reserve not stated in gazette but mentioned in pelan warta.,30/6/2022,0,JUPEMPahang
+44,697.02,30/6/2022,Sempadan Hijau Ringlet,Add,157.02,PW 5615,1473,Pahang,Cameron Highlands,Ulu Tenom,Forest reserve not stated in gazette but mentioned in pelan warta.,30/6/2022,0,JUPEMPahang
+45,697.03,30/6/2022,Sempadan Hijau Tanah Rata,Add,168.02,PW 5624,1473,Pahang,Cameron Highlands,Ulu Tenom,Forest reserve not stated in gazette but mentioned in pelan warta.,30/6/2022,0,JUPEMPahang
+46,698,7/7/2022,Bukit Ibam,Remove,-25,PA 294760,1534,Pahang,Rompin,Keratong,,7/7/2022,0,CassiniSoldner
+47,706,28/7/2022,Sungai Terla,Add,1.526,PW 5601,1775,Pahang,Cameron Highlands,Ulu Tenom,,28/7/2022,0,JUPEMPahang
+48,706.1,28/7/2022,Sungai Terla,Add,1.413,PW 5602,1775,Pahang,Cameron Highlands,Ulu Tenom,,28/7/2022,0,JUPEMPahang
+49,710,15/9/2022,Bukit Ibam,Remove,-27.09,PW 5560,2273,Pahang,Rompin,Keratong,Repeated in gazette Pahang.2023.2256 ?,15/9/2022,0,CassiniSoldner
+50,711,15/9/2022,Sungai Lembing,Add,38.68,PW 5604,2271,Pahang,Kuantan,Ulu Kuantan,,15/9/2022,0,JUPEMPahang
+51,712,15/9/2022,Sungai Marong Tambahan,Add,35.87,PW 5562,2272,Pahang,Rompin,Keratong,,15/9/2022,0,CassiniSoldner
+52,717,20/10/2022,Balok,Remove,-8.09,PW 5669,2684,Pahang,Kuantan,Gebeng,,20/10/2022,0,CassiniSoldner
+53,718,20/10/2022,Pekan Tambahan,Add,8.091,PW 5670,2683,Pahang,Pekan,Temai,,20/10/2022,0,CassiniSoldner
+54,719,20/10/2022,Sempadan Hijau Merapoh,Add,756.25,PW 5640,2681,Pahang,Lipis,Batu Yon,Forest reserve NOT STATED,20/10/2022,0,JUPEMPahang
+55,720,20/10/2022,Sempadan Hijau Pelangai,Add,52.38,PW 5667,2682,Pahang,Bentong,Pelangai,Forest reserve NOT STATED,20/10/2022,0,JUPEMPahang
+56,724,8/12/2022,Paya Laut Sungai Soi,Add,10.54,PW 5608,3091,Pahang,Kuantan,Penor,,8/12/2022,0,JUPEMPahang
+57,740,2/3/2023,Papai Tambahan,Add,69,PW 5689,359,Pahang,Maran,Luit,,2/3/2023,0,JUPEMPahang
+58,741,2/3/2023,Ulu Luit,Remove,-68.7,PA 298616,360,Pahang,Maran,Luit,,2/3/2023,0,CassiniSoldner
+59,743,9/3/2023,Beserah,Remove,-25,PW 5690,420,Pahang,Kuantan,Kuala Kuantan,,9/3/2023,0,JUPEMPahang
+60,747,23/3/2023,Beserah,Add,38.83,PW 5694,594,Pahang,Kuantan,Kuala Kuantan,,23/3/2023,0,JUPEMPahang
+61,752,20/4/2023,Endau Tambahan,Add,40.49,PW 5696,821,Pahang,Rompin,Endau,,20/4/2023,0,JUPEMPahang
+62,753,20/4/2023,Ulu Jelai,Remove,-11.569,PA 298222,822,Pahang,Lipis,Batu Yon,Excision of 40.49 across two reserves - Ulu Jelai and Yu. I assign area based on PW.,20/4/2023,0,CassiniSoldner
+63,754,20/4/2023,Yu,Remove,-28.921,PA 298222,822,Pahang,Lipis,Batu Yon,Excision of 40.49 across two reserves - Ulu Jelai and Yu. I assign area based on PW.,20/4/2023,0,CassiniSoldner
+64,770,10/8/2023,Aur Gading,Remove,-40.46,PW 5710,1455,Pahang,Lipis,Telang,,10/8/2023,0,CassiniSoldner
+65,771,10/8/2023,Chuat Tambahan,Add,40.46,PW 5712,1454,Pahang,Lipis,Kechau,"Reserve renamed from Kg Chuat Tambahan to Chuat Tambahan; there has never been a mention of ""Kg Chuat Tambahan"".",10/8/2023,0,CassiniSoldner
+66,779,26/10/2023,Lentang Tambahan,Add,0.226,PW 5729,2076,Pahang,Bentong,Sabai,,26/10/2023,0,CassiniSoldner
+67,791,9/11/2023,Jengka,Remove,-34.38,PW 5713,2163,Pahang,Maran,Chenor,,9/11/2023,0,CassiniSoldner
+68,792,9/11/2023,Lentang,Remove,-0.2619,PA 264466,2162,Pahang,Bentong,Bentong,,9/11/2023,0,CassiniSoldner
+69,793,9/11/2023,Bukit Gebok Tambahan,Add,34.3,PW 5714,2161,Pahang,Maran,Chenor,,9/11/2023,0,CassiniSoldner
+70,794,23/11/2023,Bukit Ibam,Remove,-27.09,PW 5560,2256,Pahang,Rompin,Keratong,A repeat of gazette Pahang.2022.2273 ?,23/11/2023,0,CassiniSoldner
+71,795,23/11/2023,Bukit Ibam,Remove,-8.093,PW 5561,2257,Pahang,Rompin,Keratong,,23/11/2023,0,CassiniSoldner
+72,796,4/1/2024,Bukit Kajang,Remove,-284.83,PW 5747,2,Pahang,Raub,Gali,,4/1/2024,0,CassiniSoldner
+73,801,8/2/2024,Lepar Tambahan,Remove,-728.43,PW 5764,343,Pahang,Pekan,Lepar,,8/2/2024,0,JUPEMPahang
+74,802,8/2/2024,Pekan Tambahan,Add,728.43,PW 5765,342,Pahang,Pekan,Lepar,,8/2/2024,0,JUPEMPahang
+75,811,14/3/2024,Balok,Remove,-60.7,PW 5770,768,Pahang,Kuantan,Sungai Karang,,14/3/2024,0,CassiniSoldner
+76,813,28/3/2024,Batu Talam Tambahan,Add,131.45,PW 5703,825,Pahang,Raub,Tras,,28/3/2024,0,CassiniSoldner
+77,814,28/3/2024,Gunung Aais Tambahan,Add,809.37,PW 5708,824,Pahang,Jerantut,Tembeling,,28/3/2024,0,CassiniSoldner
+78,815,28/3/2024,Kelau,Remove,-115.56,PW 5705,827,Pahang,Raub,Gali,,28/3/2024,0,CassiniSoldner
+79,816,28/3/2024,Kelau,Remove,-15.89,PW 5704,828,Pahang,Raub,Gali,,28/3/2024,0,CassiniSoldner
+80,817,28/3/2024,Tekai,Remove,-809.37,PW 5707,826,Pahang,Jerantut,Tembeling,,28/3/2024,0,CassiniSoldner
+81,819,4/4/2024,Lepar Tambahan,Remove,-809.4,PW 5766,883,Pahang,Pekan,Bebar,,4/4/2024,0,CassiniSoldner
+82,820,4/4/2024,Nenasi Tambahan,Remove,-80.05,PW 5763,884,Pahang,Pekan,Bebar,,4/4/2024,0,CassiniSoldner
+83,821,4/4/2024,Nenasi Tambahan,Add,82.05,PW 5762,881,Pahang,Pekan,Bebar,,4/4/2024,0,CassiniSoldner
+84,822,4/4/2024,Nenasi Tambahan,Add,717.53,PW 5768,882,Pahang,Pekan,Bebar,,4/4/2024,0,CassiniSoldner
+85,822.01,4/4/2024,Nenasi Tambahan,Add,91.87,PW 5767,882,Pahang,Pekan,Bebar,,4/4/2024,0,JUPEMPahang
+86,823,16/5/2024,Kemasul,Remove,-84.57,PW 5777,1405,Pahang,Temerloh,"Perak, Mentakab",Corrected by Gazette #1565 (2024) in daerah,16/5/2024,0,JUPEMPahang
+87,823.01,16/5/2024,Kemasul,Remove,-1.73,PW 5774,1405,Pahang,Temerloh,"Perak, Mentakab",Corrected by Gazette #1565 (2024) in daerah,16/5/2024,0,CassiniSoldner
+88,823.02,16/5/2024,Kemasul,Remove,-1.7,PW 5775,1405,Pahang,Temerloh,"Perak, Mentakab",Corrected by Gazette #1565 (2024) in daerah,16/5/2024,0,CassiniSoldner
+89,824,16/5/2024,Kemasul Tambahan,Add,88,PW 5776,1404,Pahang,Temerloh,Lebak,,16/5/2024,0,CassiniSoldner
+90,826,6/6/2024,Lepar,Remove,-1294.99,PW 5788,1555,Pahang,Pekan,Lepar,,6/6/2024,0,CassiniSoldner
+91,827,6/6/2024,Lepar Tambahan,Add,14.47,PW 5792,1553,Pahang,Pekan,Penyor,,6/6/2024,0,CassiniSoldner
+92,828,6/6/2024,Lepar Tambahan,Add,86.91,PW 5790,1552,Pahang,Pekan,Penyor,,6/6/2024,0,JUPEMPahang
+93,829,6/6/2024,Lepar Tambahan,Add,169.76,PW 5793,1554,Pahang,Pekan,Penyor,,6/6/2024,0,JUPEMPahang
+94,830,6/6/2024,Pekan Tambahan,Add,257.4,PW 5794,1551,Pahang,Pekan,Bebar,,6/6/2024,0,JUPEMPahang
+95,831,6/6/2024,Pekan Tambahan,Add,457.55,PW 5791,1549,Pahang,Pekan,Bebar,,6/6/2024,0,JUPEMPahang
+96,832,6/6/2024,Pekan Tambahan,Add,315.36,PW 5789,1550,Pahang,Pekan,Pulau Manis,,6/6/2024,0,CassiniSoldner
+97,835,18/7/2024,Bukit Ibam,Remove,-1.21,PW 5734,1791,Pahang,Rompin,Keratong,,18/7/2024,0,CassiniSoldner
+98,836,25/7/2024,Batu Talam Tambahan,Add,194.49,PW 5803,1869,Pahang,Raub,Tras,,25/7/2024,0,CassiniSoldner
+99,837,25/7/2024,Bukit Kajang,Remove,-161.13,PW 5806,1871,Pahang,Raub,Gali,,25/7/2024,0,CassiniSoldner
+100,838,25/7/2024,Bukit Kajang,Remove,-160.53,PW 5798,1870,Pahang,Raub,Gali,,25/7/2024,0,CassiniSoldner
+101,839,25/7/2024,Klau,Remove,-161.13,PW 5801,1876,Pahang,Raub,Gali,,25/7/2024,0,CassiniSoldner
+102,840,25/7/2024,Klau,Remove,-118.89,PW 5799,1873,Pahang,Raub,Gali,,25/7/2024,0,CassiniSoldner
+103,841,25/7/2024,Klau,Remove,-111.86,PW 5805,1877,Pahang,Raub,Gali,,25/7/2024,0,CassiniSoldner
+104,842,25/7/2024,Klau,Remove,-81.75,PW 5802,1872,Pahang,Raub,Gali,,25/7/2024,0,CassiniSoldner
+105,843,25/7/2024,Klau,Remove,-68.76,PW 5804,1874,Pahang,Raub,Gali,,25/7/2024,0,CassiniSoldner
+106,844,25/7/2024,Klau,Remove,-58.6,PW 5807,1875,Pahang,Raub,Gali,,25/7/2024,0,CassiniSoldner
+107,845,25/7/2024,Pekan Tambahan,Add,732.52,PW 5800,1868,Pahang,Pekan,"Pulau Manis, Temai",,25/7/2024,0,CassiniSoldner
+108,847,8/8/2024,Berkelah,Remove,-197.5,PA 301309,1967,Pahang,Kuantan,Ulu Lepar,,8/8/2024,0,CassiniSoldner
+109,848,8/8/2024,Berkelah,Remove,-188.2,PA 300950,1966,Pahang,Kuantan,Ulu Lepar,,8/8/2024,0,CassiniSoldner
+110,849,8/8/2024,Ulu Jelai Tambahan,Add,197.5,PA 144277,1963,Pahang,Lipis,Hulu Jelai,Reserve renamed from Hulu Jelai Tambahan to Ulu Jelai Tambahan (more recent spelling),8/8/2024,0,CassiniSoldner
+111,850,8/8/2024,Ulu Jelai Tambahan,Add,202.8,PA 143744,1964,Pahang,Lipis,Hulu Jelai,,8/8/2024,0,JUPEMPahang
+112,854,5/9/2024,Batu Talam,Remove,-133.55,PW 5785,2338,Pahang,Raub,Semantan Ulu,,5/9/2024,0,JUPEMPahang
+113,855,5/9/2024,Batu Talam Tambahan,Add,133.55,PW 5787,2337,Pahang,Raub,Semantan Ulu,,5/9/2024,0,JUPEMPahang
+114,856,26/9/2024,Lesong,Remove,-3.997,PW 5518,2499,Pahang,Rompin,Pontian,,26/9/2024,0,CassiniSoldner
+115,857,3/10/2024,Ulu Jelai,Remove,-101.3,PA 266852,2557,Pahang,Lipis,Batu Yon,,3/10/2024,0,CassiniSoldner
+116,858,3/10/2024,Ulu Jelai Tambahan,Add,25.56,PW 5795,2555,Pahang,NOT STATED,NOT STATED,,3/10/2024,0,JUPEMPahang
+117,859,3/10/2024,Ulu Jelai Tambahan,Add,76.24,PW 5809,2556,Pahang,NOT STATED,NOT STATED,,3/10/2024,0,JUPEMPahang
+118,868,14/11/2024,Berkelah,Remove,-380.5,PA 300946,3006,Pahang,Kuantan,Ulu Lepar,,14/11/2024,0,CassiniSoldner
+119,869,14/11/2024,Bukit Ibam,Remove,-126.2,PA 264479,3005,Pahang,Rompin,Keratong,,14/11/2024,0,CassiniSoldner
+120,870,14/11/2024,Lesung Tambahan,Add,15.26,PW 5814,3003,Pahang,Rompin,Rompin,,14/11/2024,0,CassiniSoldner
+121,871,14/11/2024,Lesung Tambahan,Add,50.58,PW 5813,3002,Pahang,Rompin,Rompin,,14/11/2024,0,CassiniSoldner
+122,872,14/11/2024,Resak Tambahan,Add,380.51,PW 5811,3004,Pahang,Pekan,Bebar,,14/11/2024,0,CassiniSoldner
+123,873,14/11/2024,Lesung Tambahan,Add,60.76,PW 5812,3001,Pahang,Rompin,Rompin,,14/11/2024,0,CassiniSoldner
+124,876,5/12/2024,Klau Tambahan,Add,94.95,PW 5782,3178,Pahang,Raub,Dong,,5/12/2024,0,CassiniSoldner
+125,877,5/12/2024,Klau Tambahan,Remove,-254.95,PW 5781,3180,Pahang,Raub,Gali,,5/12/2024,0,CassiniSoldner
+126,878,5/12/2024,Gunung Benum Tambahan,Add,191.28,PW 5786,3179,Pahang,Raub,Gali,,5/12/2024,0,JUPEMPahang
+127,888,30/1/2025,Yong,Remove,-660.437,PW 5207,171,Pahang,Jerantut,Tembeling,Excision of 4047.2ha in two reserves - Yong and Yong Tambahan. Area in each measured from PW5207.,30/1/2025,0,JUPEMPahang
+128,889,30/1/2025,Yong Tambahan,Remove,-3386.763,PW 5207,171,Pahang,Jerantut,Tembeling,Excision of 4047.2ha in two reserves - Yong and Yong Tambahan. Area in each measured from PW5207.,30/1/2025,0,JUPEMPahang
+129,896,27/2/2025,Mensum,Add,4821.49,PW 5733,351,Pahang,Cameron Highlands,Ulu Tenom,,27/2/2025,0,CassiniSoldner
+130,907,1/5/2025,Tanum Tambahan,Add,24.73,PW 5744,829,Pahang,Lipis,Batu Yon,,1/5/2025,0,CassiniSoldner
+131,908,1/5/2025,Ulu Jelai Tambahan,Add,86.11,PW 5744,829,Pahang,Lipis,Batu Yon,,1/5/2025,0,CassiniSoldner
+132,909,5/6/2025,Ulu Jelai,Remove,-297.23,PW 5823,1086,Pahang,Lipis,Ulu Jelai,,5/6/2025,0,CassiniSoldner
+133,912,19/6/2025,Bukit Tinggi,Remove,-94.2,PW 5844,1156,Pahang,Bentong,Bentong,,19/6/2025,0,CassiniSoldner
+134,913,19/6/2025,Lentang Tambahan,Add,94.2,PW 5843,1155,Pahang,Bentong,Sabai,,19/6/2025,0,CassiniSoldner
+135,918,14/8/2025,Som,Remove,-50.12,PA 305721,1681,Pahang,Jerantut,Kuala Tembeling,,14/8/2025,0,CassiniSoldner
+136,919,14/8/2025,Ulu Jelai Tambahan,Add,55.35,PW 5825,1680,Pahang,Lipis,Batu Yon,Stated sub-district Jelai,14/8/2025,0,CassiniSoldner
+137,920,21/8/2025,Bukit Ibam,Remove,-19.08,PA 304697,1776,Pahang,Rompin,Keratong,Stated sub-district Muadzam Shah,21/8/2025,0,CassiniSoldner
+138,921,21/8/2025,Lepar Tambahan,Add,19.08,PW 5847,1775,Pahang,Pekan,Lepar,,21/8/2025,0,CassiniSoldner
+139,934,25/12/2025,Som Tambahan,Add,80.96,PW 5846,2704,Pahang,Jerantut,Kuala Tembeling,,25/12/2025,0,JUPEMPahang
+140,935,25/12/2025,Som,Remove,-80.94,PA 305422,2705,Pahang,Jerantut,Kuala Tembeling,,25/12/2025,0,CassiniSoldner
+141,937,8/1/2026,Galing,Remove,-10.42,PW 5873,34,Pahang,Kuantan,Kuala Kuantan,First mention of 'Galing'. Previous gazettes mentioned 'Bukit Galing' and 'Bukit Galing Tambahan'.,8/1/2026,0,CassiniSoldner
+142,940,22/1/2026,Lentang Tambahan,Add,100.5,PW 5880,75,Pahang,Bentong,Sabai,,22/1/2026,0,JUPEMPahang
+143,941,22/1/2026,Lesong,Remove,-100,PA 309901,76,Pahang,Rompin,Keratong,,22/1/2026,0,CassiniSoldner
+144,942,12/2/2026,Ulu Teranum Tambahan,Add,20.5,PW 5881,187,Pahang,Raub,Tas,,12/2/2026,0,CassiniSoldner
+145,943,12/2/2026,Ulu Jelai Tambahan,Add,200,PA 143763,188,Pahang,Jelai,Hulu Jelai,,12/2/2026,0,CassiniSoldner
+146,944,12/2/2026,Ulu Jelai,Remove,-220,PA 294184,189,Pahang,Jelai,Ulu Jelai,,12/2/2026,0,CassiniSoldner
+147,946,2/4/2026,Yon Tambahan,Add,17.81,PW 5856,510,Pahang,Lipis,Cheka,First mention of 'Yon Tambahan'. Previous gazettes mentioned 'Batu Yon Tambahan'.,2/4/2026,0,CassiniSoldner
+148,947,2/4/2026,Sempam Tambahan,Add,57.81,PW 5878,511,Pahang,Raub,Pekan Tras,,2/4/2026,0,JUPEMPahang
+149,948,2/4/2026,Batu Talam Tambahan,Add,23.12,PW 5877,512,Pahang,Raub,Pekan Bukit Fraser,,2/4/2026,0,JUPEMPahang
+150,949,2/4/2026,Bukit Kajang,Remove,-80.93,PW 5860,513,Pahang,Raub,Gali,,2/4/2026,0,CassiniSoldner
+151,950,2/4/2026,Yon Tambahan,Remove,-17.81,PW 5866,514,Pahang,Lipis,Kuala Lipis,,2/4/2026,0,JUPEMPahang
+152,953,30/4/2026,Pekan Tambahan,Add,569.15,PW 5891,650,Pahang,Pekan,Pekan,,30/4/2026,0,JUPEMPahang
+153,954,30/4/2026,Bukit Ibam Tambahan,Add,402.82,PW 5835,651,Pahang,Muadzam Shah,Keratong,,30/4/2026,0,JUPEMPahang
+154,955,30/4/2026,Chini Tambahan,Add,84.52,PW 5853,652,Pahang,Muadzam Shah,Keratong,"Gazette says ""Cini Tambahan"", but I record as Chini Tambahan",30/4/2026,0,CassiniSoldner
+155,956,30/4/2026,Bukit Ibam Tambahan,Add,420.71,PW 5854,653,Pahang,Muadzam Shah,Keratong,,30/4/2026,0,JUPEMPahang
+156,957,30/4/2026,Satak,Remove,-908.04,PW 5852,655,Pahang,Lipis,Telang,This seems to remove almost all of the 1000 ha Satak reserve,30/4/2026,0,CassiniSoldner
+157,958,21/5/2026,Ulu Jelai Tambahan,Add,0.2289,PW 5918,790,Pahang,Jelai,Ulu Jelai,,21/5/2026,0,JUPEMPahang
+158,959,21/5/2026,Ulu Jelai,Remove,-0.2289,PW 5917,793,Pahang,Jelai,Ulu Jelai,,21/5/2026,0,CassiniSoldner
+159,960,2/7/2026,Lesung Tambahan,Add,175.72,PW 5897,1074,Pahang,Rompin,Endau,"Gazette says ""Lesong Tambahan"", but I record as ""Lesung Tambahan""",2/7/2026,0,CassiniSoldner
+160,961,2/7/2026,Bukit Ibam,Remove,-175.2,PA 306934,1075,Pahang,Muadzam Shah,Keratong,,2/7/2026,0,CassiniSoldner
+161,965,9/7/2026,Lesung Tambahan,Add,100.5,PW 5916,1103,Pahang,Rompin,Endau,"Gazette says ""Lesong Tambahan"", but I record as ""Lesung Tambahan""",9/7/2026,0,CassiniSoldner
+162,966,9/7/2026,Lesong,Remove,-99.98,PA 309900,1104,Pahang,Muadzam Shah,Keratong,,9/7/2026,0,CassiniSoldner
