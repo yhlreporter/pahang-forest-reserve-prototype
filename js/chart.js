@@ -10,7 +10,10 @@ import { on, emit } from './events.js';
 import { formatDate, formatHa, changeKey } from './data.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const MARGIN = { top: 28, right: 16, bottom: 34, left: 64 };
+const MARGIN_FULL = { top: 28, right: 16, bottom: 34, left: 64 };
+const MARGIN_COMPACT = { top: 20, right: 10, bottom: 24, left: 48 }; // small plots (phones)
+let MARGIN = MARGIN_FULL;
+const fitMargin = (W, H) => { MARGIN = H < 200 || W < 480 ? MARGIN_COMPACT : MARGIN_FULL; };
 const MAX_BAR = 24;          // px, columns never fill their slot
 const RADIUS = 4;            // rounded data end, square at the baseline
 
@@ -49,6 +52,10 @@ export function initChart() {
   on('change:select', ({ changeId }) => { selectedId = changeKey(changeId); markSelected(); });
   on('change:clear', () => { selectedId = null; markSelected(); });
   new ResizeObserver(() => state && render()).observe(document.getElementById('chart-plot'));
+  // Touch screens have no hover-out: a tap anywhere outside the plot closes the tooltip.
+  document.addEventListener('pointerdown', (e) => {
+    if (!document.getElementById('chart-plot').contains(e.target)) hideTip();
+  });
 }
 
 function render() {
@@ -133,11 +140,12 @@ function partialYears(start, end) {
 function draw(plot, years, partial) {
   const W = plot.clientWidth, H = plot.clientHeight;
   if (W < 50 || H < 50) return;
+  fitMargin(W, H);
   const iw = W - MARGIN.left - MARGIN.right, ih = H - MARGIN.top - MARGIN.bottom;
 
   const lo = Math.min(0, ...years.map((d) => d.net));
   const hi = Math.max(0, ...years.map((d) => d.net));
-  const ticks = niceTicks(lo, hi, 5);
+  const ticks = niceTicks(lo, hi, ih < 110 ? 3 : 5); // fewer gridlines on short plots
   const yMin = ticks[0], yMax = ticks.at(-1);
   const y = (v) => MARGIN.top + ih - ((v - yMin) / (yMax - yMin || 1)) * ih;
   const band = iw / years.length;
@@ -175,7 +183,7 @@ function draw(plot, years, partial) {
       v.textContent = d.net === 0 ? '0' : formatHa(d.net);
       g.append(v);
     }
-    const yl = el('text', { x: x(i), y: H - MARGIN.bottom + 20, 'text-anchor': 'middle', class: 'chart__year' });
+    const yl = el('text', { x: x(i), y: H - 14, 'text-anchor': 'middle', class: 'chart__year' });
     yl.textContent = partial.includes(d.year) ? `${d.year}*` : String(d.year);
     g.append(yl);
     // Hit target: the whole year band, bigger than the column
@@ -196,6 +204,7 @@ function draw(plot, years, partial) {
 function drawScatter(plot, rows, start, end) {
   const W = plot.clientWidth, H = plot.clientHeight;
   if (W < 50 || H < 50) return;
+  fitMargin(W, H);
   const iw = W - MARGIN.left - MARGIN.right, ih = H - MARGIN.top - MARGIN.bottom;
   const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
@@ -205,7 +214,7 @@ function drawScatter(plot, rows, start, end) {
   const x = (iso) => MARGIN.left + ((day(iso) - t0) / (t1 - t0)) * iw;
 
   // y: hectares, always including zero
-  const ticks = niceTicks(Math.min(0, ...rows.map((r) => r.ha)), Math.max(0, ...rows.map((r) => r.ha)), 5);
+  const ticks = niceTicks(Math.min(0, ...rows.map((r) => r.ha)), Math.max(0, ...rows.map((r) => r.ha)), ih < 110 ? 3 : 5); // fewer gridlines on short plots
   const yMin = ticks[0], yMax = ticks.at(-1);
   const y = (v) => MARGIN.top + ih - ((v - yMin) / (yMax - yMin || 1)) * ih;
 
@@ -231,7 +240,7 @@ function drawScatter(plot, rows, start, end) {
   }
   xTicks.forEach(({ iso, label }) => {
     grid.append(el('line', { x1: x(iso), x2: x(iso), y1: MARGIN.top, y2: MARGIN.top + ih, class: 'chart__vgrid' }));
-    const t = el('text', { x: x(iso), y: H - MARGIN.bottom + 20, 'text-anchor': 'middle', class: 'chart__year' });
+    const t = el('text', { x: x(iso), y: H - 14, 'text-anchor': 'middle', class: 'chart__year' });
     t.textContent = label;
     grid.append(t);
   });
@@ -258,7 +267,7 @@ function drawScatter(plot, rows, start, end) {
   const hit = el('rect', { x: MARGIN.left - HIT_R, y: MARGIN.top - HIT_R, width: iw + 2 * HIT_R, height: ih + 2 * HIT_R, class: 'chart__hit' });
   let active = null;
   const clear = () => { if (active) active.node.classList.remove('is-active'); active = null; hideTip(); };
-  hit.addEventListener('mousemove', (e) => {
+  const pick = (e) => {
     const box = svg.getBoundingClientRect();
     const px = e.clientX - box.left, py = e.clientY - box.top;
     let best = null, bestD = HIT_R * HIT_R;
@@ -275,7 +284,9 @@ function drawScatter(plot, rows, start, end) {
     layer.append(best.node); // bring to front
     const same = dots.filter((d) => Math.abs(d.cx - best.cx) < 1 && Math.abs(d.cy - best.cy) < 1).length;
     showDotTip(best.r, best.cx, best.cy, plot, same);
-  });
+  };
+  hit.addEventListener('mousemove', pick);
+  hit.addEventListener('pointerdown', pick); // a tap on a touch screen picks the dot before the click
   hit.addEventListener('mouseleave', clear);
   // Click a dot -> select that change on the map and in the table
   hit.addEventListener('click', () => {

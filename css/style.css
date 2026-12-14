@@ -213,7 +213,7 @@ select:focus-visible {
 /* ---------- Main layout ---------- */
 .main {
   display: grid;
-  grid-template-columns: 40% 60%;
+  grid-template-columns: 60% 40%;
   height: 100vh;
   min-height: 560px;
 }
@@ -223,7 +223,7 @@ select:focus-visible {
   min-height: 0;
 }
 .panel--map {
-  border-right: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
 }
 .map {
   width: 100%;
@@ -714,4 +714,267 @@ th[aria-sort="descending"] .sort__icon::after {
   vertical-align: -2px;
   border-radius: 2px;
   outline: 1px solid rgba(var(--ink-rgb), 0.45);
+}
+
+/* ---------- Portrait screens (phones, tablets held upright) ----------
+   MAIN stacks: SELECTION 35%, CHART 25%, MAP 40% of the screen height. */
+@media (orientation: portrait) {
+  .main {
+    grid-template-columns: 1fr;
+    grid-template-rows: 60fr 40fr; /* DATA (selection + chart) above, MAP below */
+    height: 100vh;
+    height: 100dvh; /* the visible height, allowing for the phone's address bar */
+    min-height: 0;
+  }
+  .panel--data {
+    grid-template-rows: 35fr 25fr; /* SELECTION 35%, CHART 25% of the screen */
+  }
+  .panel--map {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* SELECTION scrolls as one: the form scrolls away to show more rows,
+     and the table header sticks to the top. */
+  .selection {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.75rem 0.9rem 0.6rem;
+  }
+  .result {
+    flex: none;
+    margin-top: 0.6rem;
+  }
+  .result__summary {
+    font-size: 1rem;
+    margin-bottom: 0.45rem;
+  }
+  .result__table-wrap {
+    flex: none;
+    overflow: visible;
+  }
+
+  .chart {
+    padding: 0.55rem 0.9rem 0.35rem;
+  }
+  .chart__head {
+    min-height: 0;
+    gap: 0.6rem;
+  }
+  .chart__title {
+    font-size: 0.98rem;
+  }
+}
+
+/* Phone widths */
+@media (orientation: portrait) and (max-width: 640px) {
+  html,
+  body {
+    font-size: 14px;
+  }
+
+  /* Form: Region + Reserve on one row; start date, end date and SHOW ME on the next */
+  .selection__form {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 0.55rem 0.6rem;
+  }
+  .selection__form > * {
+    min-width: 0; /* let the boxes shrink to the screen instead of pushing past it */
+  }
+  .selection__form .field:first-child {
+    grid-column: 1;
+  }
+  .selection__form .field--grow {
+    grid-column: 2 / -1;
+    min-width: 0;
+  }
+  .date-range__to {
+    display: none;
+  }
+  .field label,
+  .field__label {
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .field input,
+  .field select,
+  .field__fixed {
+    font-size: 16px; /* 16px stops iPhones zooming in when a box is tapped */
+    padding: 0.4em 0.4em;
+    min-width: 0;
+    width: 100%;
+  }
+  .field input[type="date"] {
+    min-width: 0;
+  }
+  .selection__form .btn {
+    padding: 0 0.75rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  /* Table: gazette and plan numbers move to the map popup, which links the PDFs */
+  .result__table th:nth-child(4),
+  .result__table td:nth-child(4),
+  .result__table th:nth-child(5),
+  .result__table td:nth-child(5) {
+    display: none;
+  }
+  .result__table {
+    font-size: 0.85rem;
+  }
+  .result__table th,
+  .result__table td,
+  .result__table .sort {
+    padding: 0.4rem 0.5rem;
+  }
+
+  /* Chart: the date range is already in the summary above */
+  .chart__subtitle {
+    display: none;
+  }
+  /* One-line title, so the plot keeps its height */
+  .chart__head > :first-child {
+    min-width: 0;
+  }
+  .chart__title {
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .chart__toggle button {
+    font-size: 0.72rem;
+    padding: 0.3rem 0.55rem;
+  }
+  .chart__note {
+    font-size: 0.68rem;
+  }
+  .chart__tooltip {
+    min-width: 0;
+    max-width: 15rem;
+    font-size: 0.75rem;
+  }
+
+  /* Map controls: smaller, so they leave room for the map */
+  .map-legend {
+    font-size: 0.68rem;
+    line-height: 1.5;
+    padding: 0.35rem 0.5rem;
+  }
+  .map-legend__swatch {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+  .leaflet-control-attribution {
+    font-size: 0.6rem;
+    line-height: 1.3;
+  }
+  .leaflet-popup-content {
+    margin: 0.6rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  /* Landing on phones: centred when it fits, scrolls from the top when it doesn't,
+     body text near 16px, and a full-width button that stays within thumb reach. */
+  .landing {
+    align-items: flex-start;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1.75rem 1.25rem 1.25rem;
+  }
+  .landing__inner {
+    width: 100%;
+    margin-block: auto; /* vertical centring that falls back to top-aligned when the text is long */
+  }
+  .landing__kicker {
+    margin-bottom: 0.6rem;
+    font-size: 0.72rem;
+  }
+  .landing__title {
+    font-size: clamp(2.2rem, 10.5vw, 3rem);
+    line-height: 1.05;
+  }
+  .landing__subtitle {
+    margin: 0.35rem 0 1.4rem;
+    font-size: 1.15rem;
+    line-height: 1.3;
+  }
+  .landing__lead {
+    font-size: 1.18rem;
+    line-height: 1.5;
+    margin-bottom: 0.9rem;
+  }
+  .landing__text {
+    font-size: 1.08rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  .landing__feedback {
+    margin: 0 0 1.25rem;
+    font-size: 1.05rem;
+  }
+  .landing__feedback a {
+    display: inline-block;
+    padding: 0.35rem 0; /* taller tap target */
+  }
+  .landing__btn {
+    position: sticky; /* on short phones it stays at the bottom while the text scrolls */
+    bottom: 0.75rem;
+    z-index: 1;
+    width: 100%;
+    min-height: 3.5rem; /* about 49px: a comfortable thumb target */
+    font-size: 1.1rem;
+    box-shadow: 0 0 0 0.75rem var(--paper); /* keeps scrolling text from showing around it */
+  }
+  .landing__btn:hover {
+    transform: none;
+  }
+  .landing__credits {
+    margin-top: 1.75rem;
+    font-size: 0.8rem;
+    line-height: 1.55;
+  }
+}
+
+/* ---------- Rotate notice: phones held sideways ----------
+   Touch screen + landscape + short height = a phone on its side.
+   Tablets (taller than 500px when sideways) and desktops never see it. */
+.rotate-notice {
+  display: none;
+}
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .rotate-notice {
+    position: fixed;
+    inset: 0;
+    z-index: 5000; /* above the landing and the map */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 1.5rem;
+    text-align: center;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .rotate-notice__icon {
+    color: var(--accent);
+  }
+  .rotate-notice__title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+  .rotate-notice__text {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+  body {
+    overflow: hidden;
+  }
 }

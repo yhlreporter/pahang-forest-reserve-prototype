@@ -103,7 +103,7 @@ export function initMap({ reserves, changes, records = [], planPdfs = new Set(),
   L.control.layers(null, {
     'Gazetted changes 2022–2026': changesLayer,
     'Forest reserves Pahang (~2022)': reservesLayer,
-  }, { collapsed: false }).addTo(map);
+  }, { collapsed: window.matchMedia('(orientation: portrait) and (max-width: 640px)').matches }).addTo(map); // folded into an icon on phones
 
   addLegend(map, colours);
   L.control.scale({ metric: true, imperial: false }).addTo(map);

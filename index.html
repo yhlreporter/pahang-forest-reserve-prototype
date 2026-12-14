@@ -20,6 +20,18 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
+    <!-- ROTATE NOTICE: covers the site only on phones held sideways (see css) -->
+    <div class="rotate-notice" role="alert">
+      <svg class="rotate-notice__icon" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+        <rect x="20" y="6" width="24" height="42" rx="4" fill="none" stroke="currentColor" stroke-width="3" />
+        <circle cx="32" cy="42" r="2" fill="currentColor" />
+        <path d="M50 30a18 18 0 0 1-6 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        <path d="M38 52l6 2 1-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <p class="rotate-notice__title">Please rotate your phone to portrait</p>
+      <p class="rotate-notice__text">Fate of Our Forest works best upright on a phone.</p>
+    </div>
+
     <!-- LANDING -->
     <section id="landing" class="landing" aria-labelledby="landing-title">
       <div class="landing__inner">
@@ -47,7 +59,7 @@
           been completed.
         </p>
 
-        <p>
+        <p class="landing__feedback">
           <a
             href="https://docs.google.com/forms/d/e/1FAIpQLSfUANjG2xymX-3anQ7nJqJ7hCc8yzT3D2Od6ytdbaSUxI8ygA/viewform?usp=header"
             target="_blank"
@@ -73,12 +85,7 @@
 
     <!-- MAIN -->
     <main id="main" class="main" aria-hidden="true">
-      <!-- MAP (left, 40%) -->
-      <section class="panel panel--map" aria-label="Map">
-        <div id="map" class="map"></div>
-      </section>
-
-      <!-- DATA (right, 60%) -->
+      <!-- DATA (left, 60%) -->
       <section class="panel panel--data" aria-label="Data">
         <!-- SELECTION (top half) -->
         <div class="selection">
@@ -157,6 +164,11 @@
             Charts are coming in the next version of this prototype.
           </p>
         </div>
+      </section>
+
+      <!-- MAP (right, 40%) -->
+      <section class="panel panel--map" aria-label="Map">
+        <div id="map" class="map"></div>
       </section>
     </main>
 
