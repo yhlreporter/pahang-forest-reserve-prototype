@@ -8,7 +8,7 @@
     </title>
     <meta
       name="description"
-      content="Explore gazetted additions to and removals from forest reserves in Pahang, Malaysia, 2022–2026."
+      content="A prototype; explore additions and removals of forest reserves in Pahang, 2022–2026."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,14 +22,44 @@
   <body>
     <!-- ROTATE NOTICE: covers the site only on phones held sideways (see css) -->
     <div class="rotate-notice" role="alert">
-      <svg class="rotate-notice__icon" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
-        <rect x="20" y="6" width="24" height="42" rx="4" fill="none" stroke="currentColor" stroke-width="3" />
+      <svg
+        class="rotate-notice__icon"
+        viewBox="0 0 64 64"
+        width="64"
+        height="64"
+        aria-hidden="true"
+      >
+        <rect
+          x="20"
+          y="6"
+          width="24"
+          height="42"
+          rx="4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+        />
         <circle cx="32" cy="42" r="2" fill="currentColor" />
-        <path d="M50 30a18 18 0 0 1-6 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
-        <path d="M38 52l6 2 1-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <path
+          d="M50 30a18 18 0 0 1-6 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+        />
+        <path
+          d="M38 52l6 2 1-6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
       </svg>
       <p class="rotate-notice__title">Please rotate your phone to portrait</p>
-      <p class="rotate-notice__text">Fate of Our Forest works best upright on a phone.</p>
+      <p class="rotate-notice__text">
+        Fate of Our Forest works best upright on a phone.
+      </p>
     </div>
 
     <!-- LANDING -->
@@ -48,15 +78,14 @@
             target="_blank"
             >Fate of Our Forest</a
           >
-          with accurate and updated locations of forest reserve changes. Current
-          data covers gazetted addition and removal in Pahang for 2022–2026
-          only.
+          with accurate and updated locations of forest reserve changes.
         </p>
         <p class="landing__text">
-          The complete product will cover the whole of Peninsular Malaysia from
-          2002 to 2026. Every change shown here is tied to an official gazette
-          published by the state governments, so each change is official and has
-          been completed.
+          Current data covers gazetted addition and removal in Pahang for
+          2022–2026 only. The complete product will cover the whole of
+          Peninsular Malaysia from 2002 to 2026. <br />
+          Every change shown here is based on state government gazettes. Each
+          change is official and legally complete.
         </p>
 
         <p class="landing__feedback">
@@ -104,7 +133,12 @@
                 placeholder="All reserves (type to search)"
               />
               <datalist id="reserve-list"></datalist>
-              <button type="button" id="reserve-clear" class="field__clear" hidden>
+              <button
+                type="button"
+                id="reserve-clear"
+                class="field__clear"
+                hidden
+              >
                 × All reserves
               </button>
             </div>
@@ -114,7 +148,9 @@
             </div>
             <span class="date-range__to" aria-hidden="true">to</span>
             <div class="field">
-              <span class="field__label" id="end-date-label">End date (last update)</span>
+              <span class="field__label" id="end-date-label"
+                >End date (last update)</span
+              >
               <output
                 id="end-date"
                 class="field__fixed"
@@ -140,12 +176,18 @@
                     <th scope="col">Date of change</th>
                     <th scope="col" data-sort="reserve" aria-sort="none">
                       <button type="button" class="sort">
-                        Forest reserve<span class="sort__icon" aria-hidden="true"></span>
+                        Forest reserve<span
+                          class="sort__icon"
+                          aria-hidden="true"
+                        ></span>
                       </button>
                     </th>
                     <th scope="col" class="num" data-sort="ha" aria-sort="none">
                       <button type="button" class="sort">
-                        Change (ha)<span class="sort__icon" aria-hidden="true"></span>
+                        Change (ha)<span
+                          class="sort__icon"
+                          aria-hidden="true"
+                        ></span>
                       </button>
                     </th>
                     <th scope="col">Gazette number</th>
