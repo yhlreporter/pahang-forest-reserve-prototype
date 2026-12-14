@@ -1,7 +1,8 @@
-// Leaflet map: OpenStreetMap basemap, the 2022 reserves and the 2022-2026 changes.
+// Leaflet map: Mapbox basemap (Law Yao Hua style), the 2022 reserves and the 2022-2026 changes.
 /* global L */
 import { emit, on } from './events.js';
 import { formatDate, formatHa, toIsoDate, planKey, planUrl, gazetteKey, gazetteUrl } from './data.js';
+import { MAPBOX_TRACKER_BASEMAP_STYLE_URL } from './config.js';
 
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
@@ -32,10 +33,12 @@ export function initMap({ reserves, changes, records = [], planPdfs = new Set(),
     .setView(DEFAULT_VIEW.center, DEFAULT_VIEW.zoom);
   let selected = []; // polygons outlined in orange: a clicked shape, a selected change, or every polygon of a selected reserve
 
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
+  L.tileLayer(MAPBOX_TRACKER_BASEMAP_STYLE_URL, {
+    maxZoom: 20,
     attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' +
+      '&copy; <a href="https://www.mapbox.com/about/maps/">Mapbox</a>' +
+      ' &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' +
+      ' <strong><a href="https://www.mapbox.com/map-feedback/">Improve this map</a></strong>' +
       ' | Forest reserve data from state gazettes, JUPEM, and JPSM' + ' | &copy; Law Yao Hua',
   }).addTo(map);
 
