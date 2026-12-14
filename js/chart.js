@@ -66,10 +66,10 @@ function render() {
   hideTip();
   scatterDots = [];
 
-  const { rows = [], filters = {}, invalid } = state;
+  const { rows = [], filters = {}, message: text } = state;
   const subject = filters.reserve ? (rows[0]?.reserve || filters.reserve) : filters.state;
 
-  if (invalid) return message(`No forest reserve called “${filters.reserve}”. Pick a name from the suggestions.`);
+  if (text) return message(text); // same words as SELECTION: no record, or no addition or removal
   if (!filters.state && !filters.reserve) {
     return message(`Pick a region or a forest reserve to see its ${view === 'scatter' ? 'changes over time' : 'net change by year'}.`);
   }

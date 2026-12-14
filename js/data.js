@@ -58,11 +58,23 @@ async function fetchText(url) {
 }
 
 // filters: { state, reserve, start, end }  (reserve '' = all; start, end = 'yyyy-mm-dd' or '')
+// One key for a reserve name, so spellings that differ only in small ways still match
+// between master_data.csv and the reserves map layer: capitals, extra spaces,
+// "Sg." for "Sungai", and "Hulu" for "Ulu".
+export function reserveKey(name) {
+  return String(name ?? '')
+    .toLowerCase()
+    .replace(/\bsg\.?\s*/g, 'sungai ')
+    .replace(/\bhulu\b/g, 'ulu')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export function filterChanges(rows, { state, reserve, start, end }) {
-  const want = (reserve || '').trim().toLowerCase();
+  const want = reserveKey(reserve);
   return rows
     .filter((r) => !state || r.state === state)
-    .filter((r) => !want || r.reserve.toLowerCase() === want)
+    .filter((r) => !want || reserveKey(r.reserve) === want)
     .filter((r) => !start || r.date >= start)
     .filter((r) => !end || r.date <= end)
     .sort((a, b) => b.date.localeCompare(a.date) || a.reserve.localeCompare(b.reserve));

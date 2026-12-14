@@ -1,7 +1,7 @@
 // Leaflet map: Mapbox basemap (Law Yao Hua style), the 2022 reserves and the 2022-2026 changes.
 /* global L */
 import { emit, on } from './events.js';
-import { formatDate, formatHa, toIsoDate, planKey, planUrl, gazetteKey, gazetteUrl } from './data.js';
+import { formatDate, formatHa, toIsoDate, planKey, planUrl, gazetteKey, gazetteUrl, reserveKey } from './data.js';
 import { MAPBOX_TRACKER_BASEMAP_STYLE_URL } from './config.js';
 
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -56,10 +56,9 @@ export function initMap({ reserves, changes, records = [], planPdfs = new Set(),
         `<p class="popup__row"><span class="popup__label">Forest reserve Pahang (~2022) boundary</span></p>`;
       layer.popupHtml = html;
       layer.on('click', (e) => {
-        select([layer]);
-        focus(layer.getBounds(), e.latlng, html);
-        emit('change:clear', { source: 'map' });
-        emit('reserve:clicked', { name, source: 'reserves' });
+        // Same as searching for this reserve: SELECTION fills the table and chart,
+        // then asks the map to outline and zoom to every part of it.
+        emit('reserve:search', { name, state: f.properties.state, popup: { latlng: e.latlng, html } });
       });
       layer.on('mouseover', () => layer.setStyle({ weight: 2.5, color: colours.mapselect }));
       layer.on('mouseout', () => { if (!selected.includes(layer)) reservesLayer.resetStyle(layer); });
@@ -87,10 +86,10 @@ export function initMap({ reserves, changes, records = [], planPdfs = new Set(),
         row('Location', esc([r.mukim, r.daerah].filter(Boolean).join(', ')));
       layer.popupHtml = html;
       layer.on('click', (e) => {
-        select([layer]);
-        focus(layer.getBounds(), e.latlng, html);
-        emit('change:select', { changeId: r.changeId, source: 'map' });
-        emit('reserve:clicked', { name: r.reserve, source: 'changes', changeId: r.changeId });
+        // Same as searching for this change's reserve, with this change picked:
+        // SELECTION fills the table and chart and highlights its row; the map outlines
+        // every part of the reserve but stays zoomed on the clicked change.
+        emit('reserve:search', { name: r.reserve, state: r.state, changeId: r.changeId, popup: { latlng: e.latlng, html } });
       });
       layer.on('mouseover', () => layer.setStyle({ weight: 3, color: colours.mapselect }));
       layer.on('mouseout', () => { if (!selected.includes(layer)) changesLayer.resetStyle(layer); });
@@ -110,8 +109,12 @@ export function initMap({ reserves, changes, records = [], planPdfs = new Set(),
 
   // ---- Zoom to a shape, then open its popup ----
   // Padding keeps the shape clear of the layer control (top right) and legend (bottom right).
-  const FIT = { paddingTopLeft: [40, 60], paddingBottomRight: [200, 40], maxZoom: 16 };
-  const popup = L.popup({ maxWidth: 320 });
+  // Room around a zoomed shape for the controls and popup; less on a small (phone) map
+  const fitOptions = () => (map.getSize().x < 500
+    ? { paddingTopLeft: [50, 50], paddingBottomRight: [20, 60], maxZoom: 16 }
+    : { paddingTopLeft: [40, 60], paddingBottomRight: [200, 40], maxZoom: 16 });
+  // Keep popups clear of the zoom and reset buttons on the left
+  const popup = L.popup({ maxWidth: 320, autoPanPaddingTopLeft: L.point(56, 12) });
 
   function select(layers) {
     const prev = selected;
@@ -134,7 +137,7 @@ export function initMap({ reserves, changes, records = [], planPdfs = new Set(),
       if (html) popup.setLatLng(latlng || bounds.getCenter()).setContent(html).openOn(map);
     };
     map.once('moveend', open);
-    map.fitBounds(bounds, FIT);
+    map.fitBounds(bounds, fitOptions());
     setTimeout(open, 600); // in case the map was already in place and did not move
   }
 
@@ -142,18 +145,21 @@ export function initMap({ reserves, changes, records = [], planPdfs = new Set(),
 
   // Outline and zoom to every polygon of a reserve, in both layers.
   // Reserves gazetted after 2022 exist only as change polygons, so the changes layer is switched on for them.
-  function focusReserve(name) {
-    const want = String(name || '').trim().toLowerCase();
+  function focusReserve(name, popup, changeId) {
+    const want = reserveKey(name);
     const inReserves = [], inChanges = [];
-    reservesLayer.eachLayer((l) => { if ((l.feature.properties.reserve || '').toLowerCase() === want) inReserves.push(l); });
-    changesLayer.eachLayer((l) => { if ((recordFor(l.feature).reserve || '').toLowerCase() === want) inChanges.push(l); });
+    reservesLayer.eachLayer((l) => { if (reserveKey(l.feature.properties.reserve) === want) inReserves.push(l); });
+    changesLayer.eachLayer((l) => { if (reserveKey(recordFor(l.feature).reserve) === want) inChanges.push(l); });
     const layers = inReserves.concat(inChanges);
     if (!layers.length) return false;
     if (!inReserves.length && !map.hasLayer(changesLayer)) changesLayer.addTo(map);
     const bounds = L.latLngBounds([]);
     layers.forEach((l) => bounds.extend(l.getBounds()));
     select(layers);
-    focus(bounds, null, null);
+    // From a click on a change polygon: zoom to that change, not the whole reserve
+    const clicked = changeId != null && inChanges.find((l) => changeKey(l.feature.properties.change_id) === changeKey(changeId));
+    if (clicked) clicked.bringToFront();
+    focus(clicked ? clicked.getBounds() : bounds, popup?.latlng, popup?.html); // popup: where the map was clicked
     return true;
   }
 
@@ -170,7 +176,7 @@ export function initMap({ reserves, changes, records = [], planPdfs = new Set(),
     return true;
   }
 
-  on('map:focus-reserve', ({ name }) => focusReserve(name));
+  on('map:focus-reserve', ({ name, popup, changeId }) => focusReserve(name, popup, changeId));
   on('change:select', ({ changeId, source }) => { if (source !== 'map') focusChange(changeId); });
   on('change:clear', ({ source } = {}) => {
     if (source === 'map') return;

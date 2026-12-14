@@ -23,7 +23,7 @@ initLanding({
     ]);
     mapApi = initMap({ reserves, changes: changeShapes, records: changes, planPdfs, gazettePdfs });
     initChart({ changes }); // before selection, so it hears the first results
-    initSelection({ changes, planPdfs, gazettePdfs });
+    initSelection({ changes, reserves, planPdfs, gazettePdfs });
   } catch (err) {
     console.error(err);
     document.getElementById('result-summary').textContent =

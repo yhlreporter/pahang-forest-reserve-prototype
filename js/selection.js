@@ -1,11 +1,11 @@
 // SELECTION: region, forest reserve and start date inputs, SHOW ME, net change and RESULT-TABLE.
 import { emit, on } from './events.js';
 import { last_updated_date } from './config.js';
-import { filterChanges, sumHa, unique, formatDate, formatHa, planKey, planUrl, gazetteKey, gazetteUrl, changeKey } from './data.js';
+import { filterChanges, sumHa, unique, formatDate, formatHa, planKey, planUrl, gazetteKey, gazetteUrl, changeKey, reserveKey } from './data.js';
 
 export const DEFAULT_START = '2022-01-01';
 
-export function initSelection({ changes, planPdfs, gazettePdfs }) {
+export function initSelection({ changes, reserves, planPdfs, gazettePdfs }) {
   const form = document.getElementById('selection-form');
   const region = document.getElementById('region');
   const reserve = document.getElementById('reserve');
@@ -20,10 +20,20 @@ export function initSelection({ changes, planPdfs, gazettePdfs }) {
   unique(changes, 'state').forEach((s) => region.add(new Option(s, s)));
   region.selectedIndex = region.options.length > 1 ? 1 : 0; // start on the first real region
 
-  // FOREST RESERVE suggestions = "forest_reserve" column, for the chosen region
+  // Reserves on the map layer (hsk_jpsm_pahang.geojson), including those with no gazetted change
+  const boundaries = (reserves?.features || [])
+    .map((f) => ({ name: String(f.properties.reserve || '').trim(), state: f.properties.state || '' }))
+    .filter((b) => b.name);
+
+  // FOREST RESERVE suggestions = "forest_reserve" column plus the reserves map layer, for the chosen region.
+  // Where the two spell a name the same way (see reserveKey), the master_data.csv spelling is listed.
   const fillReserves = () => {
-    const rows = region.value ? changes.filter((r) => r.state === region.value) : changes;
-    reserveList.replaceChildren(...unique(rows, 'reserve').map((n) => new Option(n)));
+    const inRegion = (s) => !region.value || s === region.value;
+    const names = new Map();
+    changes.filter((r) => inRegion(r.state)).forEach((r) => names.set(reserveKey(r.reserve), r.reserve));
+    boundaries.filter((b) => inRegion(b.state)).forEach((b) => { if (!names.has(reserveKey(b.name))) names.set(reserveKey(b.name), b.name); });
+    const sorted = [...names.values()].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+    reserveList.replaceChildren(...sorted.map((n) => new Option(n)));
   };
   region.addEventListener('change', fillReserves);
   fillReserves();
@@ -34,15 +44,42 @@ export function initSelection({ changes, planPdfs, gazettePdfs }) {
   end.value = formatDate(last_updated_date);
   end.textContent = formatDate(last_updated_date);
 
-  const show = () => {
+  const show = (popup, changeId) => { // popup, changeId: passed on to the map when the search came from a map click
     const filters = { state: region.value, reserve: reserve.value.trim(), start: start.value, end: last_updated_date };
-    const known = changes.some((r) => r.reserve.toLowerCase() === filters.reserve.toLowerCase());
-    if (filters.reserve && !known) {
-      summary.innerHTML = `No forest reserve called <strong>${esc(filters.reserve)}</strong>${filters.state ? ` in ${esc(filters.state)}` : ''}. ` +
-        `<span class="muted">Pick a name from the suggestions, or leave the box empty for all reserves.</span>`;
-      tbody.replaceChildren(emptyRow('No results.'));
-      emit('results:shown', { rows: [], filters, net: 0, invalid: true });
-      return;
+    clearBtn.hidden = !filters.reserve;
+
+    if (filters.reserve) {
+      // Look the reserve up in master_data.csv first, then in the reserves map layer.
+      const key = reserveKey(filters.reserve);
+      const inRegion = (s) => !filters.state || s === filters.state;
+      const csvName = changes.find((r) => reserveKey(r.reserve) === key && inRegion(r.state))?.reserve;
+      const mapName = boundaries.find((b) => reserveKey(b.name) === key && inRegion(b.state))?.name;
+
+      // In neither file
+      if (!csvName && !mapName) {
+        current = [];
+        summary.innerHTML = `There's no record of <strong>${esc(filters.reserve)}</strong> forest reserve.`;
+        tbody.replaceChildren(emptyRow('No results.'));
+        emit('change:clear', { source: 'selection' });
+        emit('results:shown', { rows: [], filters, net: 0, message: `There's no record of ${filters.reserve} forest reserve.` });
+        lastReserve = filters.reserve;
+        return;
+      }
+
+      // Known reserve, but no gazetted change in the period: say so, and still zoom the map to it
+      const name = csvName || mapName;
+      const found = filterChanges(changes, filters);
+      if (!found.length) {
+        const since = filters.start ? `since ${formatDate(filters.start)}` : `up to ${formatDate(filters.end)}`;
+        current = [];
+        summary.innerHTML = `There has been no addition or removal in <strong>${esc(name)}</strong> forest reserve ${since}.`;
+        tbody.replaceChildren(emptyRow('No gazetted changes.'));
+        emit('change:clear', { source: 'selection' });
+        emit('results:shown', { rows: [], filters, net: 0, message: `There has been no addition or removal in ${name} forest reserve ${since}.` });
+        emit('map:focus-reserve', { name, popup, changeId });
+        lastReserve = filters.reserve;
+        return;
+      }
     }
 
     const rows = filterChanges(changes, filters);
@@ -55,10 +92,9 @@ export function initSelection({ changes, planPdfs, gazettePdfs }) {
 
     // Keep the map in step: zoom to the chosen reserve, or back to the default view
     // when the user has just gone back to all reserves.
-    if (filters.reserve && rows.length) emit('map:focus-reserve', { name: rows[0].reserve });
+    if (filters.reserve && rows.length) emit('map:focus-reserve', { name: rows[0].reserve, popup, changeId });
     else if (!filters.reserve && lastReserve) emit('map:reset-request');
     lastReserve = filters.reserve;
-    clearBtn.hidden = !reserve.value.trim();
   };
   let lastReserve = '';
 
@@ -125,6 +161,18 @@ export function initSelection({ changes, planPdfs, gazettePdfs }) {
   });
 
   form.addEventListener('submit', (e) => { e.preventDefault(); show(); });
+
+  // A reserve clicked on the map runs the same search as typing its name and pressing SHOW ME.
+  on('reserve:search', ({ name, state, popup, changeId }) => {
+    if (state && region.value && region.value !== state && [...region.options].some((o) => o.value === state)) {
+      region.value = state;
+      fillReserves();
+    }
+    reserve.value = name;
+    show(popup, changeId);
+    // A change polygon was clicked: pick that change in the table (highlight + scroll) and the scatter plot
+    if (changeId != null) emit('change:select', { changeId, source: 'map' });
+  });
   show(); // show everything on first load so the table is never empty
 }
 
