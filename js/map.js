@@ -25,6 +25,7 @@ export function initMap({ reserves, changes, records = [], planPdfs = new Set(),
     addedEdge: css('--added-edge') || '#3f7a5a',
     removed: css('--removed') || '#ee4266',
     accent: css('--accent') || '#ffd23f',
+    mapselect: css('--map-select') || '#835b05',
   };
 
   // zoomSnap 0.5 allows half-step zooms (e.g. 7.5); +/- buttons still move one full step.
@@ -60,7 +61,7 @@ export function initMap({ reserves, changes, records = [], planPdfs = new Set(),
         emit('change:clear', { source: 'map' });
         emit('reserve:clicked', { name, source: 'reserves' });
       });
-      layer.on('mouseover', () => layer.setStyle({ weight: 2.5, color: colours.accent }));
+      layer.on('mouseover', () => layer.setStyle({ weight: 2.5, color: colours.mapselect }));
       layer.on('mouseout', () => { if (!selected.includes(layer)) reservesLayer.resetStyle(layer); });
     },
   });
@@ -91,7 +92,7 @@ export function initMap({ reserves, changes, records = [], planPdfs = new Set(),
         emit('change:select', { changeId: r.changeId, source: 'map' });
         emit('reserve:clicked', { name: r.reserve, source: 'changes', changeId: r.changeId });
       });
-      layer.on('mouseover', () => layer.setStyle({ weight: 3, color: colours.accent }));
+      layer.on('mouseover', () => layer.setStyle({ weight: 3, color: colours.mapselect }));
       layer.on('mouseout', () => { if (!selected.includes(layer)) changesLayer.resetStyle(layer); });
     },
   });
@@ -116,7 +117,7 @@ export function initMap({ reserves, changes, records = [], planPdfs = new Set(),
     const prev = selected;
     selected = layers || [];
     prev.forEach(restyle);
-    selected.forEach((l) => { l.setStyle({ weight: 4, color: colours.accent }); l.bringToFront(); });
+    selected.forEach((l) => { l.setStyle({ weight: 6, color: colours.mapselect }); l.bringToFront(); });
   }
 
   function restyle(layer) {

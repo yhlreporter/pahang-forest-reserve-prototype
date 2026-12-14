@@ -11,26 +11,28 @@
   --ink-black: #0e0a1fff;
 
   /* ---------- Roles: the rest of the site and the JS use only these ---------- */
-  --paper: var(--ink-black);           /* page background, landing and main */
-  --ink: var(--platinum);              /* text */
-  --surface: #1b1734;                  /* raised panels: inputs, table, tooltips (a step up from ink-black) */
-  --surface-2: #2a2550;                /* table header, hover */
-  --accent: var(--golden-pollen);      /* buttons, selection, focus rings */
-  --on-accent: var(--ink-black);       /* text on golden pollen */
+  --paper: var(--ink-black); /* page background, landing and main */
+  --ink: var(--platinum); /* text */
+  --surface: #1b1734; /* raised panels: inputs, table, tooltips (a step up from ink-black) */
+  --surface-2: #2a2550; /* table header, hover */
+  --accent: var(--golden-pollen); /* buttons, selection, focus rings */
+  --on-accent: var(--ink-black); /* text on golden pollen */
+  --map-select: #835b05; /*selected polygon on map*/
 
   /* Data colours. The map sits on a light basemap, the charts on ink-black,
      so each gets the shade that reads on its background. */
-  --added: var(--ocean-twilight);      /* map polygons (on the light basemap) */
+  --added: var(--ocean-twilight); /* map polygons (on the light basemap) */
   --added-edge: var(--ocean-twilight);
-  --removed: var(--watermelon);        /* map polygons and chart marks */
-  --map-ink: var(--ink-black);         /* 2022 reserve outlines on the basemap */
-  --added-mark: #6f78e0;               /* ocean twilight, lightened: columns and dots on ink-black (5.0:1) */
-  --added-text: #9aa1ef;               /* ocean twilight, lightened for small text on dark (8.1:1) */
-  --removed-text: var(--watermelon);   /* 5.2:1 on ink-black */
+  --removed: var(--watermelon); /* map polygons and chart marks */
+  --map-ink: var(--ink-black); /* 2022 reserve outlines on the basemap */
+  --added-mark: #6f78e0; /* ocean twilight, lightened: columns and dots on ink-black (5.0:1) */
+  --added-text: #9aa1ef; /* ocean twilight, lightened for small text on dark (8.1:1) */
+  --removed-text: var(--watermelon); /* 5.2:1 on ink-black */
 
-  --ink-rgb: 239, 241, 243;            /* platinum as r, g, b, for translucent rules on dark */
-  --accent-rgb: 255, 210, 63;          /* golden pollen as r, g, b */
-  --paper-rgb: 14, 10, 31;             /* ink-black as r, g, b */
+  --ink-rgb:
+    239, 241, 243; /* platinum as r, g, b, for translucent rules on dark */
+  --accent-rgb: 255, 210, 63; /* golden pollen as r, g, b */
+  --paper-rgb: 14, 10, 31; /* ink-black as r, g, b */
   --rule: rgba(var(--ink-rgb), 0.16);
   --ink-soft: rgba(var(--ink-rgb), 0.68);
 
